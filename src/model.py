@@ -1,6 +1,13 @@
 import numpy as np
 import tensorflow as tf
-from tensorflow.contrib.training import HParams
+
+# from tensorflow.contrib.training import HParams
+#     tensorflow.contrib was deprecated and removed in TensorFlow 2.x.
+#     Here is a simple replacement for HParams.
+class HParams:
+    def __init__(self, **kwargs):
+        for k, v in kwargs.items():
+            setattr(self, k, v)
 
 def default_hparams():
     return HParams(
