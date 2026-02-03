@@ -1,5 +1,6 @@
 import numpy as np
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
 
 # from tensorflow.contrib.training import HParams
 #     tensorflow.contrib was deprecated and removed in TensorFlow 2.x.
@@ -7,6 +8,10 @@ import tensorflow as tf
 class HParams:
     def __init__(self, **kwargs):
         for k, v in kwargs.items():
+            setattr(self, k, v)
+
+    def override_from_dict(self, d):
+        for k, v in d.items():
             setattr(self, k, v)
 
 def default_hparams():
